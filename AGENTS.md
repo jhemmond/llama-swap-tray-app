@@ -17,7 +17,7 @@ spawns, watches, and kills it. No git, no CI, no unit-test framework.
   missing, the tray starts with the defaults below.
 - `src-tray/` — the only source project (`llama-swap-tray.csproj`, net8.0-windows, WinForms,
   framework-dependent single-file, win-x64). Entrypoint `Program.cs`; **all user-facing constants
-  live in `Config.cs`** (exe/log filenames, UI host, ports); runtime server settings live in
+  live in `Config.cs`** (exe/log filenames, ports); runtime server settings live in
   `AppSettings.cs` (loaded from `llama-swap-tray.json`, edited via the Settings window).
 - `llama-swap.log` — combined tray + server stdout/stderr log, timestamped, capped at
   1000 lines or 7 days (whichever hits first); when a cap is hit it rotates to
@@ -71,8 +71,8 @@ spawns, watches, and kills it. No git, no CI, no unit-test framework.
   The window is resizable/maximizable; when the
   system is in dark mode it uses the tray menu palette (`FormTheme`, follows
   `MenuTheme.IsDark`).
-- Web UI: `http://<your-lan-ip>:<port>/ui/#/models` (host from `Config.UiHost`,
-  port from settings).
+- Web UI: `http://<your-lan-ip>:<port>/ui/#/models` (host = the listen host when it is
+  specific, else the machine's LAN IP — `AppSettings.UiUrl`; port from settings).
 - Pause/resume: `POST /api/models/pause` / `POST /api/models/resume`; pause state read from the
   SSE snapshot at `GET /api/events` (`pauseChanged`).
 - Single instance enforced by mutex `Local\llama-swap-tray-single-instance`.

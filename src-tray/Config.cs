@@ -10,7 +10,6 @@ internal static class Config
     public const string ServerExe = "llama-swap.exe";
     public const string YamlFile = "config-llamacpp.yaml";
     public const string AppSettingsFile = "llama-swap-tray.json";
-    public const string UiHost = "<your-lan-ip>";
     public const string LogFile = "llama-swap.log";
     public const string RotatedLogFile = "llama-swap.log.1";
     public const int MaxLogLines = 1000;

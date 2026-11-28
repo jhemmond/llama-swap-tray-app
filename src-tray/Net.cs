@@ -1,4 +1,6 @@
+using System.Net;
 using System.Net.Http;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
 
@@ -96,5 +98,32 @@ internal static class Net
         {
             return false;
         }
+    }
+
+    /// <summary>
+    /// IPv4 address of the first up Ethernet/Wi-Fi adapter (the machine's LAN IP),
+    /// or null if there is none.
+    /// </summary>
+    public static string? GetLanIpv4()
+    {
+        foreach (NetworkInterface ni in NetworkInterface.GetAllNetworkInterfaces())
+        {
+            if (ni.OperationalStatus != OperationalStatus.Up)
+            {
+                continue;
+            }
+            if (ni.NetworkInterfaceType is not (NetworkInterfaceType.Ethernet or NetworkInterfaceType.Wireless80211))
+            {
+                continue;
+            }
+            foreach (UnicastIPAddressInformation ua in ni.GetIPProperties().UnicastAddresses)
+            {
+                if (ua.Address.AddressFamily == AddressFamily.InterNetwork)
+                {
+                    return ua.Address.ToString();
+                }
+            }
+        }
+        return null;
     }
 }

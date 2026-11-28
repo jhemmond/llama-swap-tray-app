@@ -35,9 +35,16 @@ internal sealed class AppSettings
     public string PauseUrl => "http://" + UrlHost + ":" + ListenPort + "/api/models/pause";
     public string ResumeUrl => "http://" + UrlHost + ":" + ListenPort + "/api/models/resume";
     public string EventsUrl => "http://" + UrlHost + ":" + ListenPort + "/api/events";
-    public string UiUrl => "http://" + Config.UiHost + ":" + ListenPort + "/ui/#/models";
+    public string UiUrl => "http://" + UiUrlHost + ":" + ListenPort + "/ui/#/models";
 
     private string UrlHost => ListenHost is "0.0.0.0" or "*" ? "127.0.0.1" : ListenHost;
+
+    /// <summary>
+    /// Host for the web UI: the listen host when it is specific, otherwise the machine's
+    /// LAN IP (127.0.0.1 if there is no up LAN adapter).
+    /// </summary>
+    private string UiUrlHost =>
+        ListenHost is "0.0.0.0" or "*" ? Net.GetLanIpv4() ?? "127.0.0.1" : ListenHost;
 
     private static readonly JsonSerializerOptions JsonOpts = new()
     {
