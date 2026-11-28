@@ -1,0 +1,26 @@
+# Pre-built binaries (not compiled from this repo; tray exe is copied from publish/)
+llama-swap.exe
+llama-swap-tray.exe
+publish/
+
+# Machine-specific model config — intentionally not committed.
+# Create it yourself based on what the llama-swap project recommends;
+# it contains absolute paths and LAN IPs.
+config-llamacpp.yaml
+
+# Tray server settings (listen host/port, config file path) — machine-specific.
+llama-swap-tray.json
+
+# Runtime log (rotates to llama-swap.log.1)
+llama-swap.log
+llama-swap.log.*
+
+# Verification artifacts
+smoke-test-result.txt
+menu-theme-test.png
+menu-test-diag.txt
+
+# dotnet build artifacts
+bin/
+obj/
+.vs/
