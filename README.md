@@ -8,6 +8,27 @@ Settings window, and kills the server's entire process tree on exit.
 > The `llama-swap.exe` server binary is **not compiled from this repo** —
 > it ships pre-built. This repo contains the tray app that wraps it.
 
+## Features
+
+- Gets rid of the Terminal Window
+- Config is entirely from the app itself. There's a settings section with an editor
+- Logs can be viewed from the app
+- You can Stop, Pause, Resume, and Restart the server right from the Tray Icon
+- The Memory Footprint is tiny at 17 MB
+
+<img width="238" height="201" alt="image" src="https://github.com/user-attachments/assets/aaa8318a-7724-4505-aaa7-04f55af58e98" />
+
+<img width="771" height="600" alt="image" src="https://github.com/user-attachments/assets/877b704f-a7be-4587-8013-ad0832b35dfd" />
+
+<img width="911" height="1092" alt="image" src="https://github.com/user-attachments/assets/ac8a9035-5331-4758-b632-586909bad2e1" />
+
+<img width="906" height="1096" alt="image" src="https://github.com/user-attachments/assets/7e75dcc2-0738-4528-bb27-d824848682d6" />
+
+<img width="739" height="143" alt="image" src="https://github.com/user-attachments/assets/702ea935-a1b3-496a-9edd-fde5a5e0d0ad" />
+
+<img width="763" height="91" alt="image" src="https://github.com/user-attachments/assets/520470ec-c699-40dc-bc0b-21e066bd61fc" />
+
+
 ## Requirements
 
 - Windows x64
